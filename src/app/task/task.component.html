@@ -1,0 +1,92 @@
+<div class="container-fluid">
+      <div class=" task-header">
+            <h3>My Task</h3>
+            <div *ngIf="currentUser==='admin@gmail.com'">
+               <button class="btn btn-primary" routerLink="/task/add">+ Add New Task</button>
+            </div>
+            
+
+        </div>
+
+       <div class="filter-container">
+            <div class="filter-group">
+                <label>Priority</label>
+                <select id="priority-filter" [(ngModel)]="priorityFilter"  (change)="applyFilters()">
+                <option value="ALL">All priorities</option>
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+                </select>   
+            </div>
+
+            <div class="filter-group">
+                <label>Status</label>
+                <select id="status-filter" [(ngModel)]="completeFilter"  (change)="applyFilters()">
+                <option value="ALL">ALL</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="PENDING">PENDING</option>
+                </select>   
+            </div>
+        </div>
+
+       <!-- Task content div-->
+        <div class="task-content">
+             <ng-container *ngIf="filterTask.length > 0; else noTask">
+                 <div *ngFor="let t of filterTask">
+                     <div class="card mt-5">
+                            <div class="card-header">
+                               <h5 class="card-title">{{t.title}}</h5> 
+                               <!-- <p>task Id:{{t.id}}</p> -->
+                            </div>
+                            <div class="card-body">
+                              <div class="d-flex justify-content-between align-items-center">
+                                       <p class="card-text">{{t.description}}   </p>
+                                 <span [ngClass]="{
+                                    'badge badge-pill': true,          
+                                    'badge-danger': t.priority === 'HIGH',     
+                                    'badge-warning': t.priority === 'MEDIUM', 
+                                    'badge-success': t.priority === 'LOW'    
+                                }">
+                                {{ t.priority }}
+                                </span>
+
+                              </div>
+                               
+
+                                <div class="d-flex ">
+                                 <p class="card-text">Due date : {{t.dueDate | date:'mediumDate'}}</p>&nbsp;&nbsp;&nbsp;
+                                 <p class="card-text">Created date : {{t.createdAt | date:'mediumDate'}}</p>
+
+                                </div>
+                                       <div class="task-actions">
+                                            <button
+                                                (click)="toggleComplete(t)"
+                                                class="btn btn-primary"
+                                            
+                                            >
+                                                {{ t.completed ? '✓ Completed' : 'Mark Complete' }}
+                                            </button>&nbsp;
+                                                <a
+                                                    [routerLink]="['/task/edit', t.id]"
+                                                    class="edit-button"
+                                                >
+                                                    Edit 
+                                                </a>
+                                                </div>
+                                            <div *ngIf="currentUser === 'admin@gmail.com'">
+                                                 Username: {{ getUsername(t.id) }}
+                                            </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                     
+             </ng-container>
+             <ng-template #noTask>
+                       {{error}}
+             </ng-template>
+
+        </div><!-- End of Task content div-->
+
+       
+</div>

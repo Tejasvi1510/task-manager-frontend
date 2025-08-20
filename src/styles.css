@@ -1,0 +1,17 @@
+/* Ensure the full height of the page */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Root wrapper for sticky layout */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Pushes footer to the bottom if content is short */
+.content-wrap {
+  flex: 1;
+}

@@ -1,0 +1,15 @@
+<nav class="navbar navbar-light" style="background-color: #48D1CC;">
+  <div class="container d-flex justify-content-center align-items-center nav-container">
+    <a class="navbar-brand mx-3" routerLink="/">Task Manager</a>
+
+    <ng-container *ngIf="isAuntheticated; else unAuthenticated">
+      <a class="nav-link mx-2" routerLink="/task">My Task</a>
+      <button (click)="logout()" class="btn btn-outline-primary mx-2">Logout</button>
+    </ng-container>
+
+    <ng-template #unAuthenticated>
+      <a class="nav-link mx-2" routerLink="/login">Login</a>
+      <a class="nav-link mx-2" routerLink="/register">Register</a>
+    </ng-template>
+  </div>
+</nav>
